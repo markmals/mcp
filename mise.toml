@@ -11,7 +11,7 @@ lockfile = true
 lockfile_platforms = ["macos-arm64", "macos-x64", "linux-x64", "linux-arm64"]
 
 [tools]
-"github:markmals/workbench" = "3.0.1"
+"github:markmals/workbench" = "3.2.0"
 # hk's version must match the `amends`/`import` URLs in hk.pkl — bump both together.
 hk = "2.8.1"
 gh = "2.103.2"
@@ -129,3 +129,7 @@ description = "Publish the GitHub release with the archives in artifacts/ (relea
 # `--filter` loads that item alone, so another component's required items in a merged
 # .env.schema never block a release.
 run = "varlock run --filter GITHUB_TOKEN -- knope release --verbose"
+
+[tasks.doctor]
+description = "Check whether this machine and its agent shells are ready for this Workbench project"
+run = "workbench project doctor --output text"

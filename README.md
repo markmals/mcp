@@ -64,8 +64,7 @@ The [CLI reference](crates/mcp/docs/cli.md) documents every command; it is gener
 Prerequisites: [Mise](https://mise.jdx.dev) 2026.11.9 or newer. It installs Rust, Workbench, hk, Beads, dprint, Knope and the other tools `mise.toml` pins.
 
 ```sh
-mise trust && mise install
-mise run setup            # crates, Beads, git hooks
+./scripts/bootstrap       # mise if missing, the pinned tools, crates, Beads, git hooks, then a machine check
 mise run check            # the gate CI runs: tests, rustdoc, formatting, Clippy, workflows, records
 ```
 
